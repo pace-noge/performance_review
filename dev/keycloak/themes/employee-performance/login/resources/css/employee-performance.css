@@ -1,0 +1,43 @@
+:root {
+  --ep-login-canvas: #f7f8fc;
+  --ep-login-heading: #192137;
+  --ep-login-action: #5145cd;
+  --ep-login-action-hover: #4338ae;
+  --keycloak-card-top-color: var(--ep-login-action);
+}
+
+:root.pf-v5-theme-dark {
+  --ep-login-canvas: #161b29;
+  --ep-login-heading: #f0f2fb;
+}
+
+.login-pf body {
+  background: var(--ep-login-canvas);
+}
+
+#kc-header-wrapper {
+  /* The inherited Keycloak theme declares the header color important. */
+  color: var(--ep-login-heading) !important;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+
+.pf-v5-c-login__main {
+  border-radius: 1rem;
+}
+
+#kc-login, button[type="submit"], input[type="submit"] {
+  border-radius: .625rem;
+}
+
+#kc-login, .pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ep-login-action);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--ep-login-action-hover);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--ep-login-action-hover);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--ep-login-action-hover);
+  --pf-v5-c-button--m-primary--Color: #fff;
+  --pf-v5-c-button--m-primary--hover--Color: #fff;
+  --pf-v5-c-button--m-primary--focus--Color: #fff;
+  --pf-v5-c-button--m-primary--active--Color: #fff;
+}

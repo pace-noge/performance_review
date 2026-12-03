@@ -1,0 +1,34 @@
+{
+  "realm": "employee-performance",
+  "enabled": true,
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "employee-performance",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:3000/auth/callback",
+        "http://127.0.0.1:5173/invitations"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "displayName": "Employee Performance",
+  "duplicateEmailsAllowed": false,
+  "loginWithEmailAllowed": true,
+  "resetPasswordAllowed": true,
+  "loginTheme": "employee-performance",
+  "emailTheme": "employee-performance",
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "accounts@example.test"
+  }
+}

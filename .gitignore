@@ -1,0 +1,25 @@
+/target/
+/web/node_modules/
+/web/dist/
+.env
+.env.*
+!.env.example
+
+# Local credentials and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+.netrc
+.pgpass
+id_rsa*
+id_ed25519*
+/secrets/
+/credentials/
+
+# Local workspace notes and logs
+/continue.txt
+/notes.txt
+*.log

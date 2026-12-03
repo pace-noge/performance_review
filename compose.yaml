@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: employee_performance
+      POSTGRES_PASSWORD: employee_performance_dev
+      POSTGRES_DB: employee_performance
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U employee_performance -d employee_performance"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    profiles: ["identity"]
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: dev-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "${KEYCLOAK_DEV_ADMIN_PASSWORD:-employee_performance_local_only}"
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - ./dev/keycloak/employee-performance-realm.json:/opt/keycloak/data/import/employee-performance-realm.json:ro
+      - keycloak_state:/opt/keycloak/data
+      - ./dev/keycloak/themes/employee-performance:/opt/keycloak/themes/employee-performance:ro
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    profiles: ["identity"]
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+volumes:
+  keycloak_state:
+  postgres_data:

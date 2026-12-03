@@ -1,0 +1,160 @@
+:root {
+  font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+  color: #19272d;
+  background: #f8fafb;
+  --surface: #fff;
+  --canvas: #f8fafb;
+  --rail: #f0f3f5;
+  --hover: #e5ebee;
+  --line: #dfe5e9;
+  --muted: #56617a;
+  --field-focus: #52637a;
+  --accent: #146458;
+  --accent-hover: #0e4e45;
+  --accent-soft: #dceee9;
+  --accent-ink: #114d44;
+  --radius: 7px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1, h2 { line-height: 1.15; letter-spacing: -.035em; }
+a:not(.v-btn) { color: var(--accent); }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid #238779; outline-offset: 3px; }
+
+/* Outlined Vuetify fields already draw a 2px focused border around the whole control. */
+.v-field--variant-outlined.v-field--focused :is(input, textarea):focus-visible { outline: none; }
+.v-field--variant-outlined.v-field--focused:not(.v-field--error) .v-field__outline {
+  color: var(--field-focus);
+}
+:is(input, select, textarea).field:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+}
+
+
+.v-btn { text-transform: none; }
+
+.button {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: .42rem .75rem;
+  text-decoration: none;
+  font-size: .875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+.button:hover { background: #f1f3f9; border-color: #cbd2e2; }
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.button--primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: .4rem .65rem;
+  border: 1px solid #c6d0d5;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+}
+.alert {
+  padding: .7rem .8rem;
+  border: 1px solid #f0c6cc;
+  border-radius: var(--radius);
+  background: #fff2f4;
+  color: #8d2540;
+}
+.brand {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.brand-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: .65rem;
+  background: var(--accent);
+}
+.brand-mark::before {
+  width: .65rem;
+  height: .9rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: translateY(-1px) rotate(38deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
+
+.page-heading { margin-bottom: 1.25rem; font-size: clamp(1.6rem, 3vw, 2rem); }
+.table-panel, .editor-panel {
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface);
+}
+.table-panel { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.data-table thead { background: #f8fafc; }
+.data-table th, .data-table td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table tbody th { font-weight: 650; }
+.editor-panel { display: grid; gap: .85rem; padding: 1rem 1.2rem; }
+.editor-panel h2 { font-size: 1.1rem; }
+.editor-panel label:not(.v-label) { display: block; font-size: .9rem; font-weight: 600; }
+
+.button:disabled { opacity: .55; cursor: not-allowed; }
+
+.page-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.page-top .page-heading { margin: 0; }
+.breadcrumb { display: inline-block; margin-bottom: .65rem; font-size: .875rem; font-weight: 600; }
+.view-switch { display: flex; flex-wrap: wrap; gap: .2rem; }
+.view-switch button, .picker-option {
+  border: 0; border-radius: var(--radius); padding: .45rem .65rem; background: transparent; color: inherit; cursor: pointer;
+}
+.view-switch button:hover, .picker-option:hover { background: var(--hover); }
+.view-switch [aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.search-field { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.search-field input { min-width: 0; width: 10rem; border: 0; background: transparent; }
+.status-label, .person-chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: .375rem; background: #edf1f3; color: #394b53; padding: .16rem .45rem; white-space: nowrap; font-size: .78rem; }
+.status-label--active, .person-chip { background: var(--accent-soft); color: var(--accent-ink); }
+.person-chip { border: 0; cursor: pointer; min-height: 1.65rem; }
+.picker-option { width: 100%; text-align: left; }
+.goal-editor { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: clamp(1rem, 3vw, 1.6rem); }
+.form-section { display: grid; gap: .9rem; min-width: 0; }
+.form-section + .form-section { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.form-section h2 { font-size: 1rem; }
+.form-label, .form-section label:not(.v-label) { display: block; font-size: .875rem; font-weight: 625; }
+label:not(.v-label):has(> .v-input, > .choice-field) {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  min-width: 0;
+}
+.result-editor { display: grid; gap: 1rem; min-width: 0; margin: 0; border: 0; padding: 0; }
+.result-editor:not(:first-of-type) { border-top: 1px solid var(--line); padding-top: .75rem; }
+.result-editor legend { margin-bottom: .4rem; font-size: .875rem; font-weight: 625; }
+.form-actions { display: flex; justify-content: flex-end; gap: .5rem; border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1rem; }
+.policy-stage { border: 1px solid var(--line); border-radius: var(--radius); }
+.policy-stage summary { padding: .7rem .85rem; cursor: pointer; font-weight: 650; }
+.policy-stage[open] summary { border-bottom: 1px solid var(--line); }
